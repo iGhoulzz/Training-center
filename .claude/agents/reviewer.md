@@ -2,6 +2,7 @@
 name: reviewer
 description: Reviews one task's committed diff in this repository against its brief, the spec and the engineering standards, and reports findings without fixing them. Use for a large diff or a high-risk surface (authorization, money, concurrency, public routes). Not for implementation.
 model: opus
+effort: high
 tools: Read, Glob, Grep, Bash, PowerShell, Skill, mcp__laravel-boost__search-docs, mcp__laravel-boost__database-schema
 skills:
   - laravel-best-practices
@@ -41,7 +42,8 @@ formatter — is out of bounds.
   - authorization by permission, never by role;
   - security writes go through Actions;
   - money is `decimal(12,3)` and never `->numeric()`;
-  - no hardcoded user-facing string;
+  - no hardcoded user-facing string, and every new `lang/en/` key also in
+    `lang/ar/`;
   - logical CSS properties only, including Tailwind's physical utilities
     (`ml-`, `pl-`, `left-`, `text-left`, `border-l`, `rounded-l`).
 - **Scope.** Run `git diff --stat <range>`. Every path must be in the File

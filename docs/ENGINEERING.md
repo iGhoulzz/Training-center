@@ -2,13 +2,13 @@
 
 Single source of truth for coding conventions. Both `CLAUDE.md` and `AGENTS.md` reference this file — do not duplicate its content into either.
 
-**Target, as actually installed and verified at the close of phase 1:**
+**Target, from `composer.lock` on 2026-12-23** (the lock file is the authority; the floors below are the rule):
 
 | | |
 |---|---|
 | PHP | **8.4.1 minimum** — a hard floor, not a preference. Symfony 8 requires `>=8.4.1` and `spatie/laravel-activitylog` 5 requires `^8.4`, so 8.3 cannot resolve this dependency set. `composer.json` pins `config.platform.php` to `8.4.1`. |
-| Laravel | 13.20.0 |
-| Filament | v5.7.1 — v5 kept v4's resource API; the schema import is `Filament\Schemas\Schema`, not `Filament\Forms\Form` |
+| Laravel | 13.30.1 |
+| Filament | v5.10.1 — v5 kept v4's resource API; the schema import is `Filament\Schemas\Schema`, not `Filament\Forms\Form` |
 | MySQL | 8 |
 | Pest | 4.7.5 · PHPStan 2.2.5 via Larastan 3.10 · Pint 1.29.3 |
 | Key packages | `spatie/laravel-permission` 7.4.2, `bezhansalleh/filament-shield` 4.2.0, `spatie/laravel-activitylog` 5.0.0, `spatie/laravel-backup` 10.3.0 |
@@ -470,9 +470,9 @@ Every one of them read as coverage.
 
 ## Internationalization
 
-Enforced from the first commit, even though Arabic strings arrive in phase 4:
+The site and both panels ship in Arabic and English:
 
-- **No hardcoded user-facing strings.** Everything goes through `lang/` files.
+- **No hardcoded user-facing strings.** Everything goes through `lang/` files, and a new key is added to `lang/en/` and `lang/ar/` in the same change (`CatalogueParityTest`).
 - **Logical CSS properties only** — `margin-inline-start`, `padding-inline-end`, `text-align: start`. Never `margin-left`, `padding-right`, `text-align: left`.
 - **The same rule in Tailwind.** Use `ms-` `me-` `ps-` `pe-` `start-` `end-` `text-start` `text-end` `border-s` `border-e` `rounded-s` `rounded-e` `scroll-ms` and their kin. Never use `ml-` `mr-` `pl-` `pr-` `left-` `right-` `text-left` `text-right` `border-l` `border-r` `rounded-l` `rounded-r`. A physical utility is the same defect as `margin-left`, only harder to grep for.
 - Test any new layout at `dir="rtl"` before considering it done.
@@ -481,7 +481,7 @@ Enforced from the first commit, even though Arabic strings arrive in phase 4:
 
 ## Frontend (phase 4)
 
-Phase 4 turns a frontend of two Blade templates into a real surface: a public
+Phase 4 turned a frontend of two Blade templates into a real surface: a public
 site, a restyled Filament panel and both directions. These rules apply to every
 file under `resources/`.
 
@@ -628,7 +628,7 @@ The lock is taken by the **test process**, not by a wrapper. A wrapper cannot ho
 
 ### Formatting scope
 
-Pint covers PHP and Filament. **No Prettier, ESLint, Stylelint or Blade formatter**, deliberately: the frontend is two Blade templates, one CSS entry and one JS entry, and a formatter per file type would be more configuration than content. Revisit when phase 4 brings Arabic and RTL and the frontend surface becomes real — a Blade-aware Prettier, and possibly ESLint, are the candidates.
+Pint covers PHP and Filament. **No Prettier, ESLint, Stylelint or Blade formatter** is installed. That was decided when the frontend was two Blade templates, to be revisited once phase 4 made it a real surface. It now is one, so whether to add a Blade-aware Prettier, and possibly ESLint, is an open owner decision; do not add one inside another task.
 
 ---
 

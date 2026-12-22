@@ -4,47 +4,9 @@ How the two agents divide work, isolate it, review each other, and keep document
 
 ---
 
-## Remote status: historical, closed at the end of phase 1
+**The review gate is never optional.** No agent merges its own work unreviewed, and every review happens on a real pull request.
 
-> **This section is a record, not a current instruction.** Phase 1 is complete, the repository is pushed to `iGhoulzz/Training-center`, and every review from phase 2 onward happens on a real pull request. It is kept because the local-review period is part of the project's audit trail and the reasoning below explains why those branches look the way they do.
-
-There was **no Git remote during phase 1** by decision. The GitHub repository was created once the foundation phase was done.
-
-This changes *how* review happens, not *whether* it happens. During phase 1, steps 5 and 6 of the task lifecycle become a **local branch review**:
-
-```bash
-# Reviewer inspects the task branch against main
-git diff main...p1/t04-activity-log
-git log main..p1/t04-activity-log
-```
-
-The reviewing agent reads the full diff, applies the review contract below, and reports findings. The author resolves them. Only then does the branch merge into local `main`.
-
-Once phase 1 completes and the repository is pushed:
-
-```bash
-gh repo create Training-center --private --source=. --remote=origin
-git push -u origin main
-```
-
-From phase 2 onward, reviews move to real pull requests (`gh pr create`), and the review contract applies unchanged. The full phase 1 branch history is preserved by the initial push, so the local-review period remains auditable.
-
-**The review gate itself is never optional, in either mode.** No agent merges its own work unreviewed.
-
----
-
-## Phase 1 exception: Claude works alone
-
-**Codex joins from phase 2.** Phase 1 (foundation) is implemented entirely by Claude.
-
-The review gate still exists — it changes shape. Instead of per-task cross-review, a **fresh reviewer subagent reviews all fourteen task diffs at the end of the phase**, with no implementation context. That is Task 15 of the phase 1 plan.
-
-Two consequences follow, and both are handled in the plan rather than left implicit:
-
-- **Task branches are not deleted at merge time.** The reviewer needs each task's isolated diff. Branches are deleted only after Task 15 consumes them.
-- **The escalation guards (Task 4) are reviewed first**, before any other diff. Tasks 5–14 build on them, so a defect there is the most expensive one to discover late.
-
-Everything below describes the standing two-agent model, which resumes at phase 2.
+Phase 1 is the one exception in the history: it had no Git remote and Claude worked alone, so a fresh reviewer subagent reviewed its fourteen task diffs at the end (Task 15 of the [phase 1 plan](superpowers/plans/2026-07-20-phase-1-foundation.md); the findings are in [the phase 1 review](reviews/2026-07-29-phase-1-review.md)).
 
 ---
 
@@ -197,7 +159,7 @@ LESSONS THIS TASK NEEDS:
 - …only the ones that apply, e.g. "the lazy-loading guard only arms on multi-row hydrations"…
 
 TESTS TO WRITE: <named files>, and the probes expected to fail
-COMMIT TRAILER: Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+COMMIT TRAILER: Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
 ```
 
 ### Token discipline

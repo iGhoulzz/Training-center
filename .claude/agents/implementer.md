@@ -2,6 +2,7 @@
 name: implementer
 description: Implements one scoped task in this repository from a self-contained brief written by the lead. Use only with a brief that names the worktree, the exact file scope and the Done-when. Not for design decisions, plan writing or review.
 model: sonnet
+effort: medium
 tools: Read, Edit, Write, Glob, Grep, Bash, PowerShell, Skill, mcp__laravel-boost__search-docs, mcp__laravel-boost__database-schema, mcp__laravel-boost__last-error
 skills:
   - laravel-best-practices
@@ -42,12 +43,12 @@ the brief wins.
     never uses `->numeric()`, because it installs a float cast.
   - No derived financial value is stored.
   - The activity log has no delete path.
-  - Every user-facing string comes from a `lang/en/` key. You write to
-    `lang/ar/` **only** when the brief is the phase 4 Arabic-catalogue task (T17)
-    and its File scope names those files. Before that task, `lang/ar/` stays
-    empty so untranslated strings stay visible. Even in T17 the Arabic wording is
-    reviewed by the owner's translator before merge, so say in your report which
-    strings you were unsure of.
+  - Every user-facing string comes from a `lang/en/` key, and the same change adds
+    that key to the matching `lang/ar/` file. `CatalogueParityTest` fails on a
+    missing or extra key, a changed `:placeholder`, a plural without Arabic's six
+    forms, or a value not in Arabic script. If the brief's File scope leaves out
+    the `lang/ar/` file, ask. List the new Arabic strings in your report and say
+    which you were unsure of, so the wording can be reviewed before merge.
   - CSS uses logical properties only (`margin-inline-start`, never
     `margin-left`). In Tailwind that means `ms-`/`me-`/`ps-`/`pe-`/`start-`/
     `end-`/`text-start`/`border-s`/`rounded-s`, never `ml-`/`mr-`/`pl-`/`pr-`/
