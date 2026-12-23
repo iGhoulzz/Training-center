@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use Illuminate\Http\Request;
 use Illuminate\Session\Middleware\AuthenticateSession;
 
 /**
@@ -37,7 +38,7 @@ final class AuthenticateAccountSession extends AuthenticateSession
     /**
      * Where an invalidated session is sent: the admin panel's login, as a literal path.
      */
-    protected function redirectTo($request): string
+    protected function redirectTo(Request $request): string
     {
         return '/admin/login';
     }

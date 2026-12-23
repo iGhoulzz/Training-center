@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use Illuminate\Http\Request;
 use Illuminate\Session\Middleware\AuthenticateSession;
 
 /**
@@ -55,7 +56,7 @@ class AuthenticatePrivateFileSession extends AuthenticateSession
      * middleware runs outside any panel, and the redirect must not depend on
      * state these routes do not have.
      */
-    protected function redirectTo($request): ?string
+    protected function redirectTo(Request $request): ?string
     {
         return '/admin/login';
     }
