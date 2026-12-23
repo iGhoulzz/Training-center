@@ -8,9 +8,9 @@ Instructions for Claude Code working in this repository.
 
 A web-based management system for a single training center: students, courses and batches, enrollments, staff accounts, and finances, plus a public marketing site.
 
-**Stack:** Laravel (latest stable) + Filament admin panel, Blade for public pages, MySQL, Redis queues, deployed to a root Linux VPS. **The hosting provider is not chosen** — spec §2 records the four capabilities the code needs instead of a vendor.
+**Stack:** Laravel (latest stable) + Filament admin panel, Blade for public pages, MySQL, Redis queues, deployed to a Libyan Spider root Linux VPS (`docs/DEPLOYMENT.md`). The code and deployment files stay provider-neutral: spec §2 records the capabilities they rely on, not a vendor.
 
-**Three surfaces:** public site at `/`, staff dashboard at `/admin` (Filament), student portal at `/portal` (phase 3). Staff and students use separate panels and separate auth guards.
+**Three surfaces:** public site at `/`, staff dashboard at `/admin` (Filament), student portal at `/portal`. Staff and students use separate panels and separate auth guards.
 
 **Four roles:** super admin, admin, staff, student. Authorization via `spatie/laravel-permission` + Filament Shield.
 
@@ -51,7 +51,7 @@ These are the rules that, when broken, are expensive to correct later:
 2. **No derived financial values stored.** Balances and totals are computed from source rows, always.
 3. **Money is `decimal(12,3)`.** Currency is LYD, which has three decimal places (1000 dirham to the dinar). Never float, never two decimals.
 4. **The activity log is append-only.** No delete path exists for any role, including super admin.
-5. **No hardcoded user-facing strings, and logical CSS properties only** (`margin-inline-start`, never `margin-left`). Arabic and RTL arrive in phase 4, but the structure is enforced from commit one.
+5. **No hardcoded user-facing strings, and logical CSS properties only** (`margin-inline-start`, never `margin-left`). The site and both panels ship in Arabic (RTL) and English, so a new key goes into `lang/en/` and `lang/ar/` in the same change; `CatalogueParityTest` fails otherwise.
 6. **Compensation rates are effective-dated, never overwritten.** A raise inserts a row; it does not update one.
 7. **Tests must actually run before you claim they pass.** Report real output.
 
@@ -59,9 +59,9 @@ These are the rules that, when broken, are expensive to correct later:
 
 ## Phase discipline
 
-The system ships in four phases. Phase 1 is foundation only — auth, roles, staff accounts, activity log, students, courses, batches, enrollments, backups. **No financial features in phase 1**, even though the phase 2 schema is already designed.
+The system ships in phases. Phases 1 to 3.5 (foundation, financials, student portal and certificates, hardening) are complete; phase 4 (public site, publications, the admin revamp and Arabic) is the current one. The newest plans in `docs/superpowers/plans/` say what is being built now.
 
-Resist building ahead. If a phase 1 task seems to need a phase 2 concept, that is a signal to check the spec, not to expand scope.
+Build what the current plan names and nothing ahead of it. If a task seems to need something no plan covers, check the spec and raise it rather than expanding scope.
 
 Section 12 of the spec lists what is explicitly out of scope for the entire project. Check it before adding anything that was not asked for.
 

@@ -10,9 +10,9 @@ Instructions for Codex working in this repository.
 
 A web-based management system for a single training center: students, courses and batches, enrollments, staff accounts, and finances, plus a public marketing site.
 
-**Stack:** Laravel (latest stable) + Filament admin panel, Blade for public pages, MySQL, Redis queues, deployed to a root Linux VPS. **The hosting provider is not chosen** — spec §2 records the four capabilities the code needs instead of a vendor.
+**Stack:** Laravel (latest stable) + Filament admin panel, Blade for public pages, MySQL, Redis queues, deployed to a Libyan Spider root Linux VPS (`docs/DEPLOYMENT.md`). The code and deployment files stay provider-neutral: spec §2 records the capabilities they rely on, not a vendor.
 
-**Three surfaces:** public site at `/`, staff dashboard at `/admin` (Filament), student portal at `/portal` (phase 3). Staff and students use separate panels and separate auth guards.
+**Three surfaces:** public site at `/`, staff dashboard at `/admin` (Filament), student portal at `/portal`. Staff and students use separate panels and separate auth guards.
 
 **Four roles:** super admin, admin, staff, student. Authorization via `spatie/laravel-permission` + Filament Shield.
 
@@ -67,7 +67,7 @@ These are the rules that, when broken, are expensive to correct later:
 2. **No derived financial values stored.** Balances and totals are computed from source rows, always.
 3. **Money is `decimal(12,3)`.** Currency is LYD, which has three decimal places (1000 dirham to the dinar). Never float, never two decimals.
 4. **The activity log is append-only.** No delete path exists for any role, including super admin.
-5. **No hardcoded user-facing strings, and logical CSS properties only** (`margin-inline-start`, never `margin-left`). Arabic and RTL arrive in phase 4, but the structure is enforced from commit one.
+5. **No hardcoded user-facing strings, and logical CSS properties only** (`margin-inline-start`, never `margin-left`). The site and both panels ship in Arabic (RTL) and English, so a new key goes into `lang/en/` and `lang/ar/` in the same change; `CatalogueParityTest` fails otherwise.
 6. **Compensation rates are effective-dated, never overwritten.** A raise inserts a row; it does not update one.
 7. **Tests must actually run before you claim they pass.** Report real output.
 
@@ -122,7 +122,7 @@ Boost's guidance sits in its own marked block at the end of this file. It is gen
 
 - One worktree, one branch per task. Branch naming `p{phase}/t{number}-{slug}`. See `docs/WORKFLOW.md`.
 - Stay inside your task's declared file scope. If the work genuinely needs a file outside it, stop and raise it rather than silently expanding scope.
-- Phase discipline matters: phase 1 has **no financial features**, even though the phase 2 schema is already designed. Do not build ahead.
+- Phase discipline matters: phases 1 to 3.5 are complete and phase 4 is the current one. Build what the current plan in `docs/superpowers/plans/` names, and do not build ahead of it.
 - Report blockers immediately and honestly. A task reported complete when it is partially done costs far more than one reported as blocked.
 - When you disagree with a review finding on your own work, say so with reasoning. Do not implement a suggestion you believe is wrong.
 
